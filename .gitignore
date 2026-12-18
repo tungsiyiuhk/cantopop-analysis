@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+.AppleDouble
+
+# 編輯器／暫存
+*.swp
+*~
+*.tmp
+.idea/
+.vscode/
+
+# 本倉庫無建置產物，唔需要 ignore 其他嘢
