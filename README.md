@@ -248,6 +248,11 @@ cantopop-analysis/
 ├── LICENSE                            ← CC BY-NC-SA 4.0 全文
 ├── NOTICE.md                          ← 授權範圍＋歌詞版權聲明
 ├── .gitignore
+├── refs/
+│   ├── README.md                      ← 參考文獻存檔說明
+│   ├── orwell-politics-english-language.html
+│   ├── 流量陷阱-文匯報.html
+│   └── 拿什麼拯救-中國作家網.html
 ├── data/
 │   └── 歌單總表.md                     ← 39 首歌＋填詞人＋年份＋來源 URL
 ├── lyrics/
@@ -258,7 +263,13 @@ cantopop-analysis/
 │   └── 05-粵語-當代流行.md             ← 6 首原文
 └── stats/
     ├── dying-metaphor-scores.csv       ← 每首陳腐比喻評分（含「具體互動」欄）
-    └── 陳腐比喻命中榜.md               ← 跨歌高頻陳腐比喻清單
+    ├── 陳腐比喻命中榜.md               ← 跨歌高頻陳腐比喻清單
+    └── 逐句標記/                       ← 39 首句級標記（C／J／N）
+        ├── 01-國語-抖音神曲.md
+        ├── 02-國語-綜藝唱作.md
+        ├── 03-國語-經典對照.md
+        ├── 04-粵語-經典金曲.md
+        └── 05-粵語-當代流行.md
 ```
 
 > **授權**：原創分析（`README.md`、`data/`、`stats/`）以 **CC BY-NC-SA 4.0** 授權（見 `LICENSE`）；`lyrics/` 嘅歌詞係**第三方版權作品**，只供非商業文本分析引用，**唔受 CC 授權覆蓋**（見 `NOTICE.md`）。
