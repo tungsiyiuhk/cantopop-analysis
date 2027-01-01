@@ -9,4 +9,6 @@
 .idea/
 .vscode/
 
-# 本倉庫無建置產物，唔需要 ignore 其他嘢
+# Python
+__pycache__/
+*.pyc
