@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>內地／香港流行歌「語言腐敗」研究</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --ink:#1c1c1c; --muted:#6b6b6b;
+    --line:#e6e4e0; --accent:#0f766e; --accent-soft:#e7f2f0;
+    --fresh:#1a7f37; --fresh-soft:#e6f4ea;
+    --cliche:#b42318; --cliche-soft:#fdecea;
+    --pretend:#7c3aed; --pretend-soft:#f3e8ff;
+    --mixed:#b45309; --mixed-soft:#fff4e5;
+    --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.65;font-size:16px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,#0f766e 0%,#115e59 60%,#134e4a 100%);color:#fff;
+    padding:56px 0 48px}
+  header h1{margin:0 0 10px;font-size:2rem;letter-spacing:.5px}
+  header .sub{opacity:.92;font-size:1.05rem;max-width:720px}
+  header .meta{margin-top:18px;font-size:.85rem;opacity:.8}
+  main{padding:36px 0 64px}
+  section{margin:0 0 40px}
+  h2{font-size:1.35rem;border-left:4px solid var(--accent);padding-left:12px;margin:0 0 16px}
+  h3{font-size:1.08rem;margin:24px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  p{margin:.6em 0}
+  .lead{font-size:1.02rem}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f0efec;font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.82rem;font-weight:600}
+  .tag.fresh{background:var(--fresh-soft);color:var(--fresh)}
+  .tag.cliche{background:var(--cliche-soft);color:var(--cliche)}
+  .tag.pretend{background:var(--pretend-soft);color:var(--pretend)}
+  .tag.mixed{background:var(--mixed-soft);color:var(--mixed)}
+  .tag.muted{background:#eee;color:#555}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;
+    background:#f0efec;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .stat .big{font-size:1.7rem;font-weight:700;color:var(--accent)}
+  .stat .lbl{color:var(--muted);font-size:.9rem}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding:0 0 18px 44px}
+  .steps li::before{counter-increment:step;content:counter(step);
+    position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:700;text-align:center;line-height:30px}
+  .steps li::after{content:"";position:absolute;left:14px;top:34px;bottom:0;width:2px;background:var(--line)}
+  .steps li:last-child::after{display:none}
+  .steps b{font-size:1.02rem}
+  .note{background:var(--accent-soft);border-left:4px solid var(--accent);
+    padding:12px 16px;border-radius:6px;font-size:.95rem;margin:14px 0}
+  .warn{background:var(--mixed-soft);border-left:4px solid var(--warn);
+    padding:12px 16px;border-radius:6px;font-size:.95rem;margin:14px 0}
+  footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  a{color:var(--accent)}
+  .verdict{font-weight:700}
+  .small{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>內地／香港流行歌「語言腐敗」研究</h1>
+    <p class="sub">以 George Orwell《Politics and the English Language》(1946) 嘅「dying metaphor（陳腐比喻）」為起點，量度國語、粵語流行歌嘅「陳腐套語」密度——並逐步發現：<b>「陳腐」係寫作效果嘅性質，關鍵詞同詞頻都量唔到，只有逐首 close reading 判斷到。</b></p>
+    <p class="meta">v2（2027-01-01 修訂）· 39 首細讀 → 100 首粵語 close reading → 93k 國語詞頻對照 · 全部數據同計分可復現</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>研究問題</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:70px">編號</th><th>問題</th><th style="width:110px">性質</th></tr>
+      <tr><td><b>RQ1</b></td><td>現時內地流行嘅「深情」網絡歌，係咪大量語言腐敗？</td><td><span class="tag muted">描述性</span></td></tr>
+      <tr><td><b>RQ2</b></td><td>粵語情歌係咪較多具體互動、內容較充實、較少陳腐比喻？</td><td><span class="tag muted">比較性</span></td></tr>
+      <tr><td><b>RQ3</b></td><td>「大家係咪鍾意語言腐敗？」——腐敗係咪由需求端驅動？</td><td><span class="tag muted">因果／歸因</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>方法演進（點解要一路改）</h2>
+  <ol class="steps">
+    <li><b>原版（39 首）</b>：單一「C＝陳腐比喻數」。問題：混咗幾種唔同現象、冇長度標準化、冇信度。</li>
+    <li><b>v2 五類拆項</b>：DM（陳腐比喻）、CM（文化模板）、ID（用濫成語）、PD（扮精美堆砌）、AW（空洞抽象）＋ J（我—你互動）；每 100 字標準化。</li>
+    <li><b>IRR 信度</b>：獨立盲編 273 行。發現 <b>DM 關鍵詞 κ=0.17 唔可靠</b>，只有 CM（κ=0.91）可靠。</li>
+    <li><b>逐首 close reading</b>：判斷「實際整體效果」（有冇喚起新鮮具體畫面），唔係數關鍵詞。先 39 首，再擴到 100 首。</li>
+    <li><b>大語料詞頻</b>：用 93k 國語＋100 粵語語料，客觀化「用濫咗」——發現詞頻量到嘅係「有冇用過個詞」，一樣量唔到「用得好唔好」。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>發現一：五類拆開之後，腐敗「形態」唔同</h2>
+  <div class="card">
+    <p class="small">39 首 · 陳腐套語密度（每 100 字）＝ DM＋CM＋ID＋PD</p>
+    <table>
+      <tr><th>組別（修正）</th><th class="num">首數</th><th class="num">密度／100字</th></tr>
+      <tr><td>國語 · 抖音神曲</td><td class="num">11</td><td class="num"><b>6.01</b></td></tr>
+      <tr><td>粵語 · 港風（《晚風心裡吹》，內地生產）</td><td class="num">1</td><td class="num"><b>8.50</b></td></tr>
+      <tr><td>國語 · 綜藝／唱作</td><td class="num">5</td><td class="num">4.00</td></tr>
+      <tr><td>國語 · 香港歌手（《玻璃》）</td><td class="num">1</td><td class="num">1.37</td></tr>
+      <tr><td>國語 · 經典對照</td><td class="num">3</td><td class="num">1.19</td></tr>
+      <tr><td>粵語 · 經典金曲</td><td class="num">13</td><td class="num">1.67</td></tr>
+      <tr><td>粵語 · 香港主流當代</td><td class="num">4</td><td class="num">1.60</td></tr>
+    </table>
+    <p>關鍵：抖音神曲嘅腐敗係 <b>DM（陳腐比喻）＋ CM（文化模板，孟婆湯／奈何橋／輪迴）</b>；綜藝組嘅腐敗係 <b>PD（扮精美堆砌）</b>。粵語經典同國語經典統計上冇分別——即「低陳腐」唔係粵語專利。</p>
+    <div class="note"><b>「孟婆湯系」係近期模板，唔係「用濫」：</b>喺 93k 語料入面，孟婆湯 0.03%、奈何橋 0.08%、三生石 0.06%——係 2024–2026 抖音特有嘅「近期預製模板」，唔係「歷年用濫嘅陳腐比喻」。</div>
+  </div>
+</section>
+
+<section>
+  <h2>發現二：關鍵詞量唔到「陳腐」</h2>
+  <div class="card">
+    <p>詞彙計分器對照一位獨立盲編員（273 行、30% 抽樣），逐類 Cohen's κ：</p>
+    <table>
+      <tr><th>類別</th><th class="num">一致率</th><th class="num">κ</th><th class="num">精確率</th><th>評價</th></tr>
+      <tr><td>CM 文化模板</td><td class="num">99.3%</td><td class="num"><b>0.91</b></td><td class="num">1.00</td><td><span class="tag fresh">最可靠</span></td></tr>
+      <tr><td>ID 用濫成語</td><td class="num">96.3%</td><td class="num">0.69</td><td class="num">1.00</td><td><span class="tag mixed">良</span></td></tr>
+      <tr><td>AW 空洞詞</td><td class="num">90.5%</td><td class="num">0.61</td><td class="num">0.86</td><td><span class="tag mixed">良</span></td></tr>
+      <tr><td>PD 扮精美</td><td class="num">97.1%</td><td class="num">0.54</td><td class="num">0.56</td><td><span class="tag mixed">中</span></td></tr>
+      <tr><td>J 具體互動</td><td class="num">89.0%</td><td class="num">0.32</td><td class="num">0.47</td><td><span class="tag cliche">弱</span></td></tr>
+      <tr><td>DM 陳腐比喻</td><td class="num">83.5%</td><td class="num"><b>0.17</b></td><td class="num">0.16</td><td><span class="tag cliche">最唔可靠</span></td></tr>
+    </table>
+    <p class="small">κ 低係因為類別不平衡（多數行都係「冇命中」）；要睇埋精確率／召回率。DM 精確率 0.16＝詞表標出嘅「陳腐比喻」有八成幾係人類編碼員唔同意。</p>
+  </div>
+</section>
+
+<section>
+  <h2>發現三：close reading 先係主尺</h2>
+  <div class="grid">
+    <div class="stat"><div class="big">82%</div><div class="lbl">100 首出名粵語歌（2004–2023）新鮮主導</div></div>
+    <div class="stat"><div class="big">0%</div><div class="lbl">出名粵語歌「扮精美堆砌」（國語古風／港風仿製品先有）</div></div>
+    <div class="stat"><div class="big">19／39</div><div class="lbl">39 首入面「混合」（新鮮／陳腐係句子層面，唔係歌層面）</div></div>
+  </div>
+  <div class="card">
+    <h3>39 首細讀分佈</h3>
+    <table>
+      <tr><th>實際效果</th><th class="num">首數</th></tr>
+      <tr><td>新鮮具體</td><td class="num">9</td></tr>
+      <tr><td>陳腐模板</td><td class="num">10</td></tr>
+      <tr><td>扮精美堆砌</td><td class="num">1（《漣漪》）</td></tr>
+      <tr><td>混合（兩種並存）</td><td class="num">19</td></tr>
+    </table>
+    <h3>100 首出名粵語歌（2004–2023）分佈</h3>
+    <table>
+      <tr><th>主導效果</th><th class="num">首數</th><th class="num">佔比</th></tr>
+      <tr><td>新鮮主導（純新鮮＋混合以新鮮為主）</td><td class="num">82</td><td class="num"><b>82%</b></td></tr>
+      <tr><td>陳腐模板主導</td><td class="num">17</td><td class="num">17%</td></tr>
+      <tr><td>空洞抽象</td><td class="num">1</td><td class="num">1%</td></tr>
+      <tr><td>扮精美堆砌</td><td class="num">0</td><td class="num">0%</td></tr>
+    </table>
+    <p class="small">20 年間冇明顯退化：陳腐模板每 4 年只 2–5 首。注意：呢 100 首係「每年 5 首出名歌」，質素已揀過，唔可以外推做「所有粵語歌」。</p>
+  </div>
+</section>
+
+<section>
+  <h2>發現四：詞頻對比推翻「粵語用少啲陳腐詞」</h2>
+  <div class="card">
+    <p>用「高頻陳腐詞（≥100 次）」客觀計分，掃 100 首粵語歌 ＋ 抽樣 15,000 首國語歌：</p>
+    <table>
+      <tr><th>語料</th><th class="num">首數</th><th class="num">平均密度／100字</th><th class="num">中位數</th></tr>
+      <tr><td>粵語（2004–2023）</td><td class="num">100</td><td class="num">0.19</td><td class="num">0.00</td></tr>
+      <tr><td>國語（混合年代）</td><td class="num">15,000</td><td class="num">0.23</td><td class="num">0.00</td></tr>
+    </table>
+    <p>均值差 粵 − 國 ＝ <b>−0.04</b>，bootstrap 95% CI [−0.08, 0.01] —— <b>唔顯著</b>。即「粵語歌用少啲陳腐詞」呢個舊版量化宣稱<b>唔成立</b>；嗰個係細樣本＋選擇偏誤＋主觀詞表嘅產物。</p>
+    <div class="warn"><b>詞頻都量唔到「陳腐」：</b>林夕《富士山下》《夕陽無限好》用咗「風雨／雪花／花開／宇宙」呢啲高頻詞，喺詞頻計分排前列——但係公認佳作，因為佢哋<b>發展得好</b>。詞頻只量「有冇用過個詞」，量唔到「用得好唔好」。</div>
+  </div>
+</section>
+
+<section>
+  <h2>最終結論</h2>
+  <div class="card">
+    <ol>
+      <li><b>「陳腐」係效果層面嘅性質</b>——關鍵詞（DM κ=0.17）同詞頻（把林夕佳作當高陳腐）都量唔到，只有逐首 close reading 判斷到。量化只係下界同佐證。</li>
+      <li><b>出名粵語歌（100 首，2004–2023）82% 新鮮主導、0% 扮精美堆砌、冇年代退化</b>——但佢哋嘅「新鮮」唔係用少啲陳腐詞（詞頻同國語冇分別），而係「發展得好、有真句子」。</li>
+      <li><b>抖音神曲嘅腐敗</b>主要嚟自「孟婆湯／奈何橋／輪迴」近期模板（最可靠類別 CM，κ=0.91）＋ 陳腐比喻；<b>綜藝組</b>主要係「扮精美堆砌」。</li>
+      <li><b>「新鮮／陳腐」係句子層面，唔係歌層面</b>——39 首入面 19 首係混合。</li>
+      <li><b>需求端（RQ3）仍然答唔到</b>——冇聽眾數據，維持「假設」。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>檔案索引</h2>
+  <div class="card">
+    <ul>
+      <li><span class="kbd">README.md</span> — 主報告（v2 更新＋最終結論）</li>
+      <li><span class="kbd">v2/codebook.md</span> — 修正版方法論（五類定義＋DM 新瓶舊酒準則）</li>
+      <li><span class="kbd">v2/close-reading/</span> — 39 首逐首 close reading（5 位讀者）</li>
+      <li><span class="kbd">v2/close-reading-canto/</span> — 100 首粵語歌（2004–2023）close reading</li>
+      <li><span class="kbd">v2/terms.py</span>＋<span class="kbd">score.py</span> — 可復現計分管線</li>
+      <li><span class="kbd">v2/frequency.py</span>＋<span class="kbd">term_frequency.tsv</span> — 大語料詞頻</li>
+      <li><span class="kbd">v2/corpus_score.py</span>＋<span class="kbd">大語料對比.md</span> — 粵語 vs 國語詞頻對比</li>
+      <li><span class="kbd">v2/irr_*.tsv</span> — 盲編信度數據</li>
+      <li><span class="kbd">stats/</span> — 覆蓋後嘅逐句標記同分數表</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>原創分析以 CC BY-NC-SA 4.0 授權；<span class="kbd">lyrics/</span> 歌詞係第三方版權作品，僅供非商業文本分析引用。語料來源：魔鏡、拾音人、lrclib 等（逐首 URL 見 <span class="kbd">data/歌單總表.md</span>）；大語料 <span class="kbd">mandarin.json</span>（93,222 首）、<span class="kbd">cantopop.tsv</span>（100 首）見 <span class="kbd">cantopop-analysis-moredata/</span>。</p>
+  </div>
+</footer>
+
+</body>
+</html>
