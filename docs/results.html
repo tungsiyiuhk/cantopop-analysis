@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>結果 — 內地／香港流行歌「語言腐敗」研究</title>
+<meta name="description" content="v2 五類拆項結果：抖音神曲＝文化模板＋陳腐比喻；綜藝＝扮精美堆砌；粵語經典同國語經典冇分別。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Cantopop 語言腐敗研究</a>
+    <a href="index.html">總覽</a>
+    <a href="method.html">方法</a>
+    <a href="results.html" class="active">結果</a>
+    <a href="close-reading.html">Close Reading</a>
+    <a href="frequency.html">詞頻分析</a>
+    <a href="data.html">數據</a>
+    <a href="legacy.html">舊版結果</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>結果（v2 五類拆項）</h1>
+    <p class="sub">39 首，陳腐套語密度以「每 100 字」標準化。組別已修正（《世界贈予我的》→對照組、《玻璃》→國語、《晚風心裡吹》→港風）。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>陳腐套語密度（每 100 字）</h2>
+  <div class="card">
+    <table>
+      <tr><th>組別（修正）</th><th class="num">首數</th><th class="num">密度／100字</th></tr>
+      <tr><td>國語 · 抖音神曲</td><td class="num">11</td><td class="num"><b>6.01</b></td></tr>
+      <tr><td>粵語 · 港風（《晚風心裡吹》，內地生產）</td><td class="num">1</td><td class="num"><b>8.50</b></td></tr>
+      <tr><td>國語 · 綜藝／唱作</td><td class="num">5</td><td class="num">4.00</td></tr>
+      <tr><td>國語 · 香港歌手（《玻璃》）</td><td class="num">1</td><td class="num">1.37</td></tr>
+      <tr><td>國語 · 經典對照</td><td class="num">3</td><td class="num">1.19</td></tr>
+      <tr><td>粵語 · 經典金曲</td><td class="num">13</td><td class="num">1.67</td></tr>
+      <tr><td>粵語 · 香港主流當代</td><td class="num">4</td><td class="num">1.60</td></tr>
+    </table>
+    <div class="note"><b>讀法</b>：抖音最高、經典最低。粵語經典（1.67）同國語經典（1.19）統計上冇分別——「低陳腐」唔係粵語專利，國語經典一樣做到。</div>
+  </div>
+</section>
+
+<section>
+  <h2>主要對比（bootstrap 95% CI ＋ permutation p）</h2>
+  <div class="card">
+    <table>
+      <tr><th>對比</th><th class="num">差</th><th class="num">95% CI</th><th class="num">p</th></tr>
+      <tr><td>國語抖音 vs 粵語經典</td><td class="num">+4.33</td><td class="num">[2.76, 6.00]</td><td class="num">&lt; 0.001</td></tr>
+      <tr><td>國語抖音 vs 國語經典</td><td class="num">+4.81</td><td class="num">[3.29, 6.49]</td><td class="num">0.015</td></tr>
+      <tr><td>國語綜藝 vs 粵語經典</td><td class="num">+2.33</td><td class="num">[0.91, 3.70]</td><td class="num">0.005</td></tr>
+      <tr><td>粵語經典 vs 國語經典</td><td class="num">+0.47</td><td class="num">[-0.34, 1.34]</td><td class="num">0.53</td></tr>
+    </table>
+    <p class="small">p 值只係描述呢 39 首（唔外推全體）。</p>
+  </div>
+</section>
+
+<section>
+  <h2>五類拆開：腐敗「形態」唔同</h2>
+  <div class="card">
+    <p>每 100 字嘅各類密度：</p>
+    <table>
+      <tr><th>組別</th><th class="num">DM</th><th class="num">CM</th><th class="num">ID</th><th class="num">PD</th></tr>
+      <tr><td>國語 · 抖音</td><td class="num">3.44</td><td class="num"><b>1.42</b></td><td class="num">0.70</td><td class="num">0.44</td></tr>
+      <tr><td>國語 · 綜藝</td><td class="num">1.59</td><td class="num">0.26</td><td class="num">0.86</td><td class="num"><b>1.30</b></td></tr>
+      <tr><td>國語 · 經典</td><td class="num">0.84</td><td class="num">0.00</td><td class="num">0.35</td><td class="num">0.00</td></tr>
+      <tr><td>粵語 · 經典</td><td class="num">1.33</td><td class="num">0.03</td><td class="num">0.08</td><td class="num">0.23</td></tr>
+      <tr><td>粵語 · 香港主流當代</td><td class="num">0.77</td><td class="num">0.02</td><td class="num">0.07</td><td class="num">0.74</td></tr>
+      <tr><td>粵語 · 港風（晚風）</td><td class="num">5.67</td><td class="num">0.57</td><td class="num">0.00</td><td class="num">2.27</td></tr>
+    </table>
+    <ul class="tight">
+      <li><b>抖音</b>＝DM（陳腐比喻）＋ <b>CM（孟婆湯系文化模板）</b>——CM 喺粵語經典接近 0。</li>
+      <li><b>綜藝</b>＝<b>PD（扮精美堆砌）</b>密度最高（1.30）。</li>
+    </ul>
+    <div class="note"><b>「孟婆湯系」係近期模板，唔係「用濫」</b>：喺 93k 語料，孟婆湯 0.03%、奈何橋 0.08%、三生石 0.06%——係 2024–2026 抖音特有嘅「近期預製模板」，唔係「歷年用濫嘅陳腐比喻」。</div>
+  </div>
+</section>
+
+<section>
+  <h2>敏感度：唔係靠「孟婆湯模板」谷出嚟</h2>
+  <div class="card">
+    <p>抖音組有 4 首共用「孟婆湯／來生」模板（非獨立觀察）。剔除後：抖音（剩 7 首）＝<b>4.40</b>／100字，仍高過粵語經典（1.67）近 3 倍。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>完整數字見 <span class="kbd">stats/dying-metaphor-scores.csv</span> 同 <span class="kbd">v2/results.md</span>。</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法 — 內地／香港流行歌「語言腐敗」研究</title>
+<meta name="description" content="研究嘅方法演進：單一 C 分數 → 五類拆項 → IRR → close reading → 大語料詞頻。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Cantopop 語言腐敗研究</a>
+    <a href="index.html">總覽</a>
+    <a href="method.html" class="active">方法</a>
+    <a href="results.html">結果</a>
+    <a href="close-reading.html">Close Reading</a>
+    <a href="frequency.html">詞頻分析</a>
+    <a href="data.html">數據</a>
+    <a href="legacy.html">舊版結果</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>方法</h1>
+    <p class="sub">研究方法一路改——因為每一版都發現上一版嘅量度有問題。最終結論：只有逐首 close reading 判斷到「陳腐」。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>五類編碼（v2）</h2>
+  <div class="card">
+    <p>舊版單一「C（陳腐比喻數）」混咗幾種唔同現象。v2 拆做：</p>
+    <table>
+      <tr><th>代碼</th><th>名</th><th>定義</th><th>例子</th></tr>
+      <tr><td><span class="kbd">DM</span></td><td>陳腐比喻</td><td>用濫咗／新瓶舊酒嘅比喻意象</td><td>心碎、風雨＝苦難、跳樓機（愛=過山車換名）</td></tr>
+      <tr><td><span class="kbd">CM</span></td><td>文化模板</td><td>民間傳說／宿命／來生嘅典故零件</td><td>孟婆湯、奈何橋、輪迴、命中註定</td></tr>
+      <tr><td><span class="kbd">ID</span></td><td>用濫成語</td><td>現成四字成語／熟語</td><td>肝腸寸斷、重蹈覆轍、面目全非</td></tr>
+      <tr><td><span class="kbd">PD</span></td><td>扮精美堆砌</td><td>古風／文藝辭藻冇精確所指</td><td>紅塵、浮生、餘燼、風花雪月</td></tr>
+      <tr><td><span class="kbd">AW</span></td><td>空洞抽象詞</td><td>情緒標籤填充</td><td>寂寞、思念、永遠、真心</td></tr>
+      <tr><td><span class="kbd">J</span></td><td>具體互動</td><td>「我—你」之間可視動作／物件／對話</td><td>牽手、撐傘遮我、遞喜帖、半年積蓄</td></tr>
+    </table>
+    <p><b>陳腐套語密度 = DM＋CM＋ID＋PD</b>；AW 另計。</p>
+    <div class="note"><b>DM 判準（重要修訂）</b>：「陳腐」嘅準則係「<b>而家有冇喚起新鮮具體畫面</b>」，唔係「個比喻係咪第一次用」。所以「<b>新瓶舊酒</b>」都算 DM——用一個新載體詞套入舊映射（「跳樓機」＝愛=過山車換個名、「景點」＝人=風景），思考量係零。「新穎」唔係豁免理由。</div>
+  </div>
+</section>
+
+<section>
+  <h2>J 嘅嚴格準則</h2>
+  <div class="card">
+    <p>J 要同時滿足：① 有具體可視嘅動作／物件／場景／數量；② 涉及「我」同「你」之間嘅互動。</p>
+    <table>
+      <tr><th>計為 J</th><th>唔計 J（具體但唔係互動）</th></tr>
+      <tr><td>牽手、抱擁、撐傘遮我、遞喜帖、半年積蓄、見你一面</td><td>自彈自唱、失眠、自我催眠、路人、樂觀指數、陌生的城市</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>信度（IRR）</h2>
+  <div class="card">
+    <p>詞彙計分器對照一位獨立盲編員（273 行、30% 分層抽樣），逐類 Cohen's κ：</p>
+    <table>
+      <tr><th>類別</th><th class="num">一致率</th><th class="num">κ</th><th class="num">精確率</th><th>評價</th></tr>
+      <tr><td>CM 文化模板</td><td class="num">99.3%</td><td class="num">0.91</td><td class="num">1.00</td><td><span class="tag fresh">最可靠</span></td></tr>
+      <tr><td>ID 用濫成語</td><td class="num">96.3%</td><td class="num">0.69</td><td class="num">1.00</td><td><span class="tag mixed">良</span></td></tr>
+      <tr><td>AW 空洞詞</td><td class="num">90.5%</td><td class="num">0.61</td><td class="num">0.86</td><td><span class="tag mixed">良</span></td></tr>
+      <tr><td>PD 扮精美</td><td class="num">97.1%</td><td class="num">0.54</td><td class="num">0.56</td><td><span class="tag mixed">中</span></td></tr>
+      <tr><td>J 具體互動</td><td class="num">89.0%</td><td class="num">0.32</td><td class="num">0.47</td><td><span class="tag cliche">弱</span></td></tr>
+      <tr><td>DM 陳腐比喻</td><td class="num">83.5%</td><td class="num">0.17</td><td class="num">0.16</td><td><span class="tag cliche">最唔可靠</span></td></tr>
+    </table>
+    <p class="small">DM 精確率 0.16＝詞表標出嘅「陳腐比喻」有八成幾係人類編碼員唔同意。所以 keyword 對 DM 唔可靠。</p>
+  </div>
+</section>
+
+<section>
+  <h2>可復現計分</h2>
+  <div class="card">
+    <p>全部計分可以重跑（見 <a href="data.html">數據頁</a>）：</p>
+    <ul class="tight">
+      <li><span class="kbd">v2/terms.py</span> — 249 個被標記詞嘅五類分類表</li>
+      <li><span class="kbd">v2/score.py</span> — 計分器（bootstrap CI＋permutation）</li>
+      <li><span class="kbd">v2/frequency.py</span> — 大語料詞頻</li>
+      <li><span class="kbd">v2/corpus_score.py</span> — 100 粵語 vs 93k 國語對比</li>
+      <li><span class="kbd">v2/irr.py</span> — 信度計算</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>完整方法論見 <span class="kbd">v2/codebook.md</span>。</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據 — 內地／香港流行歌「語言腐敗」研究</title>
+<meta name="description" content="研究數據：39 首樣本、100 首粵語歌、93k 國語語料，以及可復現計分管線。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">Cantopop 語言腐敗研究</a>
+    <a href="index.html">總覽</a>
+    <a href="method.html">方法</a>
+    <a href="results.html">結果</a>
+    <a href="close-reading.html">Close Reading</a>
+    <a href="frequency.html">詞頻分析</a>
+    <a href="data.html" class="active">數據</a>
+    <a href="legacy.html">舊版結果</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1>數據</h1>
+    <p class="sub">全部數據、計分、信度都可復現。語料分三層：39 首細讀樣本 → 100 首粵語歌 → 93k 國語語料。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>語料</h2>
+  <div class="grid">
+    <div class="stat"><div class="big">39 首</div><div class="lbl">細讀樣本（5 組，國語＋粵語）</div></div>
+    <div class="stat"><div class="big">100 首</div><div class="lbl">出名粵語歌（2004–2023，每年 5 首）</div></div>
+    <div class="stat"><div class="big">93,222 首</div><div class="lbl">國語歌（跨年代語料，詞頻參照）</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>39 首細讀樣本</h2>
+  <div class="card">
+    <p class="small">組別已修正：《世界贈予我的》→對照組、《玻璃》→國語、《晚風心裡吹》→港風。</p>
+    <h3>國語 · 抖音神曲（11＋1 對照）</h3>
+    <p>世界贈予我的＊、跳樓機、攙扶、背著風流淚、錯位時空、隔岸、消散對白、善變、我在人間熬過千萬天、孟婆求你賜我忘情湯、來生別再相遇、喝下孟婆湯卻忘不了你 <span class="small">（＊＝對照組）</span></p>
+    <h3>國語 · 綜藝／唱作（5）</h3>
+    <p>雨天雨天、此生不換、憐憫、珠玉、像晴天像雨天</p>
+    <h3>國語 · 經典對照（3）</h3>
+    <p>飄洋過海來看你、大約在冬季、戀曲1990</p>
+    <h3>粵語 · 經典金曲（13）</h3>
+    <p>深愛著你、歲月如歌、偏偏喜歡你、不羈的風、敢愛敢做、愛在深秋、分分鐘需要你、朋友、追、漣漪、明年今日、那有一天不想你、夏日傾情</p>
+    <h3>粵語 · 當代流行（4 香港主流＋1 國語＋1 港風）</h3>
+    <p>無名氏、記憶棉、On a Sunny Day、靈魂相願（香港主流）· 玻璃（國語）· 晚風心裡吹（港風，內地生產）</p>
+  </div>
+</section>
+
+<section>
+  <h2>可復現計分管線</h2>
+  <div class="card">
+    <table>
+      <tr><th>檔案</th><th>作用</th></tr>
+      <tr><td><span class="kbd">data/歌單總表.md</span></td><td>39 首＋填詞人＋年份＋來源 URL</td></tr>
+      <tr><td><span class="kbd">lyrics/</span></td><td>原文歌詞（原簡繁字體）</td></tr>
+      <tr><td><span class="kbd">stats/dying-metaphor-scores.csv</span></td><td>每首 v2 評分（五類拆項＋密度）</td></tr>
+      <tr><td><span class="kbd">stats/逐句標記/</span></td><td>39 首句級標記（DM/CM/ID/PD/AW/J）</td></tr>
+      <tr><td><span class="kbd">v2/terms.py</span></td><td>249 個被標記詞嘅五類分類表</td></tr>
+      <tr><td><span class="kbd">v2/score.py</span></td><td>計分器（bootstrap CI＋permutation）</td></tr>
+      <tr><td><span class="kbd">v2/annotations.tsv</span></td><td>1367 行逐句命中明細</td></tr>
+      <tr><td><span class="kbd">v2/frequency.py</span>＋<span class="kbd">term_frequency.tsv</span></td><td>大語料詞頻</td></tr>
+      <tr><td><span class="kbd">v2/corpus_score.py</span>＋<span class="kbd">corpus_score.tsv</span></td><td>粵語 vs 國語詞頻對比</td></tr>
+      <tr><td><span class="kbd">v2/irr_*.tsv</span>＋<span class="kbd">irr.py</span></td><td>盲編信度數據</td></tr>
+      <tr><td><span class="kbd">v2/close-reading/</span>、<span class="kbd">v2/close-reading-canto/</span></td><td>逐首 close reading（39 首＋100 首）</td></tr>
+    </table>
+    <p class="small">全部喺 git 歷史可追溯；本網頁係 <span class="kbd">docs/</span>。</p>
+  </div>
+</section>
+
+<section>
+  <h2>大語料（外部目錄）</h2>
+  <div class="card">
+    <table>
+      <tr><th>檔案</th><th>內容</th><th class="num">規模</th></tr>
+      <tr><td><span class="kbd">cantopop-analysis-moredata/mandarin.json</span></td><td>國語歌（name／singer／lyric）</td><td class="num">93,222 首</td></tr>
+      <tr><td><span class="kbd">cantopop-analysis-moredata/cantopop.tsv</span></td><td>粵語歌逐句（含 code-mixing 特徵）</td><td class="num">100 首／3,670 行</td></tr>
+    </table>
+    <p class="small">注意：呢個目錄唔喺 git 入面（原始語料，體積大）。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>原創分析 CC BY-NC-SA 4.0；歌詞係第三方版權作品，僅供非商業文本分析引用。</p>
+  </div>
+</footer>
+
+</body>
+</html>
